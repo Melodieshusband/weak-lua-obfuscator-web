@@ -1,0 +1,17 @@
+{
+  "name": "weak-lua-obfuscator",
+  "version": "1.0.0",
+  "description": "Lua/Luau/LuaJIT/Lua5x obfuscator with VM, CFF, MLTN/MLD compression, ChaCha20, HMAC-SHA256, and Anti-Tamper",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node ./main.js",
+    "web": "node ./website/server.js"
+  },
+  "bin": {
+    "weak-obf": "./main.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

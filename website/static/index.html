@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weak — Lua &amp; Luau Obfuscator</title>
+<meta name="description" content="Weak is a source-level Lua and Luau obfuscator with a custom bytecode VM, ChaCha20 string encryption, control-flow flattening and anti-tamper checks.">
+<meta name="theme-color" content="#07070c">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Weak">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<div class="page-glow" aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Weak</span>
+      <span class="brand-tag" data-version>v2.4</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#targets">Targets</a>
+      <a href="#modes">Modes</a>
+      <a href="#protection">Protection</a>
+      <a href="#playground">Playground</a>
+      <a href="#cli">CLI</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Melodieshusband/Weak-Lua-Obfuscator" target="_blank" rel="noreferrer">
+        Star on GitHub
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span data-version>v2.4</span>
+          <span class="pill-sep"></span>
+          <span>Python 3.8+</span>
+          <span class="pill-sep"></span>
+          <span>Zero dependencies</span>
+        </div>
+
+        <h1>Make your Lua<br><span class="gradient-text">unreadable by design.</span></h1>
+
+        <p class="lede">
+          Weak is a source-level Lua and Luau obfuscator built on a custom bytecode VM,
+          ChaCha20 string encryption, control-flow flattening and layered anti-tamper checks —
+          with native support for every major Lua runtime.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#playground">
+            Open playground
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#cli">Command-line usage</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>10</dt>
+            <dd>runtime targets</dd>
+          </div>
+          <div>
+            <dt>100%</dt>
+            <dd>unique builds</dd>
+          </div>
+          <div>
+            <dt>0</dt>
+            <dd>dependencies</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="code-window-bar">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="code-tabs" role="tablist" aria-label="Code preview">
+              <button class="code-tab is-active" role="tab" aria-selected="true" data-tab="input">input.lua</button>
+              <button class="code-tab" role="tab" aria-selected="false" data-tab="output">output.lua</button>
+            </div>
+            <span class="code-lang">Lua</span>
+          </div>
+          <div class="code-body">
+<pre class="code-pane is-active" data-pane="input"><code><span class="tok-kw">local</span> key = <span class="tok-str">"secret"</span>
+
+<span class="tok-kw">local function</span> <span class="tok-fn">greet</span>(name)
+  <span class="tok-fn">print</span>(<span class="tok-str">"Hello, "</span> .. name)
+<span class="tok-kw">end</span>
+
+<span class="tok-kw">for</span> i = <span class="tok-num">1</span>, <span class="tok-num">3</span> <span class="tok-kw">do</span>
+  <span class="tok-fn">greet</span>(<span class="tok-str">"world "</span> .. i)
+<span class="tok-kw">end</span></code></pre>
+<pre class="code-pane" data-pane="output"><code><span class="tok-kw">local</span> lI0OlI = <span class="tok-num">0x7f3a21</span>
+<span class="tok-kw">local</span> OI1lO0 = <span class="tok-str">"2Hc9mQxZ7pR4..."</span>
+<span class="tok-kw">local</span> I1l0OI, l0Il1O = (<span class="tok-kw">function</span>(lIl0O1)
+  <span class="tok-kw">local</span> O1Il0l = {}
+  <span class="tok-kw">for</span> lO0I1I = <span class="tok-num">1</span>, #lIl0O1 <span class="tok-kw">do</span>
+    O1Il0l[lO0I1I] = lIl0O1[lO0I1I]
+  <span class="tok-kw">end</span>
+  <span class="tok-kw">return</span> O1Il0l
+<span class="tok-kw">end</span>)(<span class="tok-str">"..."</span>)
+<span class="tok-kw">return</span> l0Il1O(l1O0Il, lI0OlI)</code></pre>
+          </div>
+          <div class="code-window-foot">
+            <span class="status-dot"></span>
+            <span>VM mode</span>
+            <span class="foot-sep"></span>
+            <span>ChaCha20</span>
+            <span class="foot-sep"></span>
+            <span>Anti-tamper: full</span>
+          </div>
+        </div>
+
+        <div class="float-card float-card-a">
+          <span class="float-label">Opcode table</span>
+          <span class="float-value">re-randomized</span>
+        </div>
+        <div class="float-card float-card-b">
+          <span class="float-label">Payload</span>
+          <span class="float-value">3–7 chunks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="target-strip" aria-label="Supported runtimes">
+    <div class="target-strip-track">
+      <span>Lua 5.1</span><span>Lua 5.2</span><span>Lua 5.3</span><span>Lua 5.4</span><span>Lua 5.5</span><span>LuaJIT</span><span>Luau</span><span>Roblox</span><span>FiveM</span><span>GLua</span>
+      <span aria-hidden="true">Lua 5.1</span><span aria-hidden="true">Lua 5.2</span><span aria-hidden="true">Lua 5.3</span><span aria-hidden="true">Lua 5.4</span><span aria-hidden="true">Lua 5.5</span><span aria-hidden="true">LuaJIT</span><span aria-hidden="true">Luau</span><span aria-hidden="true">Roblox</span><span aria-hidden="true">FiveM</span><span aria-hidden="true">GLua</span>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>Protection that goes deeper than renaming</h2>
+        <p>Six independent layers work on the same script. Removing one does not reveal the rest.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Custom bytecode VM</h3>
+          <p>A full Lua compiler and register-based interpreter, generated from scratch for every build. The opcode table is re-randomized, so identical operations never map to the same numbers twice.</p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <h3>ChaCha20 strings</h3>
+          <p>Every string is encrypted with a fresh 256-bit key and a unique per-string nonce. The keystream never touches the data, and the output uses a per-run shuffled alphabet.</p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h11m0 0-3-3m3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 17H9m0 0 3-3m-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Control-flow flattening</h3>
+          <p>Bytecode is split into basic blocks, each with a random state ID, shuffled and routed through a single dispatcher. Decoy states and opaque arithmetic hide the real order.</p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v6c0 4.4 3.1 8.1 7.5 9 4.4-.9 7.5-4.6 7.5-9V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Anti-tamper checks</h3>
+          <p>Hook probes, behavior consistency, environment validation, debugger scans and timing checks run before decryption starts. Every checked name is encrypted in the output.</p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Chunked loading</h3>
+          <p>The payload is split into 3–7 random chunks, encrypted separately and joined at runtime right before loading. No single string holds the full script.</p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-3.6 7-9V6l-7-3-7 3v6c0 5.4 7 9 7 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 11.5 11.5 14l3.5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Key hiding</h3>
+          <p>Key material is scattered across shares combined with addition, XOR masks and rolling deltas. The decoder name itself is recovered at runtime, never written as a literal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pipeline">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pipeline</span>
+        <h2>From source to sealed chunk</h2>
+        <p>Four stages, one file. Each stage is deterministic in behavior and unpredictable in output.</p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-step reveal">
+          <span class="step-num">01</span>
+          <h3>Parse</h3>
+          <p>Dialect-native lexer and parser builds an AST for Lua 5.1–5.5, LuaJIT, Luau, CfxLua or GLua.</p>
+        </div>
+        <div class="pipeline-step reveal">
+          <span class="step-num">02</span>
+          <h3>Compile</h3>
+          <p>The VM pipeline compiles the AST to custom bytecode; fold mode keeps source and rewrites it in place.</p>
+        </div>
+        <div class="pipeline-step reveal">
+          <span class="step-num">03</span>
+          <h3>Transform</h3>
+          <p>Blocks are flattened, strings encrypted, numbers folded and identifiers replaced with confusable names.</p>
+        </div>
+        <div class="pipeline-step reveal">
+          <span class="step-num">04</span>
+          <h3>Seal</h3>
+          <p>The payload is chunked, encrypted, wrapped in a loader and guarded by anti-tamper checks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="targets">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Targets</span>
+        <h2>Native on every major runtime</h2>
+        <p>Code generation and VM primitives are tailored per dialect. No polyfill-only targets, no runtime shims.</p>
+      </div>
+
+      <div class="target-grid">
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Luau</h3><span class="badge badge-green">Verified</span></div>
+          <p>Compound assignment, string interpolation, <code>continue</code> and <code>continue</code>-aware flattening.</p>
+          <span class="target-flag">--luau</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Roblox Luau</h3><span class="badge badge-green">Verified</span></div>
+          <p>Roblox-specific anti-tamper, executor hooks and environment checks for client-side scripts.</p>
+          <span class="target-flag">--roblox</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>LuaJIT</h3><span class="badge badge-green">Verified</span></div>
+          <p>Native <code>bit</code> library, labels, <code>goto</code>, unsigned 32-bit arithmetic.</p>
+          <span class="target-flag">--luajit</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Lua 5.1</h3><span class="badge badge-green">Verified</span></div>
+          <p>Pure math bit emulation, global <code>unpack</code>, universal compatibility.</p>
+          <span class="target-flag">--lua51</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Lua 5.2</h3><span class="badge badge-green">Verified</span></div>
+          <p>Native <code>bit32</code>, <code>goto</code> and labels, <code>table.unpack</code> and <code>_ENV</code>.</p>
+          <span class="target-flag">--lua52</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Lua 5.3</h3><span class="badge badge-green">Verified</span></div>
+          <p>Native bitwise operators, 64-bit integers, <code>//</code> and <code>\u{...}</code> escapes.</p>
+          <span class="target-flag">--lua53</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Lua 5.4</h3><span class="badge badge-green">Verified</span></div>
+          <p>Native operators, <code>&lt;const&gt;</code> and <code>&lt;close&gt;</code> attributes, integer division.</p>
+          <span class="target-flag">--lua54</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Lua 5.5</h3><span class="badge badge-green">Verified</span></div>
+          <p>Modern Lua 5.5 grammar and standard library coverage.</p>
+          <span class="target-flag">--lua55</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>Garry's Mod</h3><span class="badge badge-green">Verified in-game</span></div>
+          <p>GLua syntax, LuaJIT <code>bit</code>, realm checks, <code>CompileString</code> loader, hooks and timers.</p>
+          <span class="target-flag">--gmod</span>
+        </article>
+        <article class="card target-card reveal">
+          <div class="target-head"><h3>FiveM / RedM</h3><span class="badge badge-amber">Experimental</span></div>
+          <p>CfxLua compound assignment, backtick hashes, natives and resource checks. Not tested on a live server.</p>
+          <span class="target-flag">--fivem</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="modes">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Modes</span>
+        <h2>Two ways to disappear</h2>
+        <p>Choose how much of the original program survives in the output.</p>
+      </div>
+
+      <div class="mode-grid">
+        <article class="card mode-card reveal">
+          <div class="mode-head">
+            <span class="badge badge-violet">Default</span>
+            <h3>VM mode</h3>
+            <code>--vm</code>
+          </div>
+          <p class="mode-desc">Compiles the script to custom bytecode and runs it on an interpreter generated for this build.</p>
+          <ul class="check-list">
+            <li>Custom bytecode format and randomized opcodes</li>
+            <li>State-machine control-flow flattening</li>
+            <li>ChaCha20 string encryption</li>
+            <li>Chunked payload loading</li>
+            <li>Optional encrypted dispatch loop</li>
+          </ul>
+          <div class="mode-note">Falls back to fold mode if compilation fails, unless <code>--vm</code> is forced.</div>
+        </article>
+
+        <article class="card mode-card reveal">
+          <div class="mode-head">
+            <span class="badge badge-cyan">Source-level</span>
+            <h3>Fold mode</h3>
+            <code>--fold</code>
+          </div>
+          <p class="mode-desc">Keeps Lua source but rewrites it into a flattened state machine with encrypted strings and folded numbers.</p>
+          <ul class="check-list">
+            <li>AST-based control-flow flattening</li>
+            <li>ChaCha20 string encryption</li>
+            <li>Numeric literal folding</li>
+            <li>Chunked payload loading</li>
+            <li>Fast builds for large scripts</li>
+          </ul>
+          <div class="mode-note">Best when bytecode compilation is unavailable for the construct you use.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="protection">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Anti-tamper</span>
+        <h2>Checks before decryption</h2>
+        <p>Every guard runs before a single byte of the payload is recovered. Full is the default and the recommended level.</p>
+      </div>
+
+      <div class="level-grid">
+        <article class="card level-card reveal">
+          <div class="level-top"><span class="badge badge-green">Full</span><code>--full-anti-tamper</code></div>
+          <h3>Everything on</h3>
+          <p>Hook detection, behavior consistency, environment validation, timing, debugger scans and global traps. Strongest protection.</p>
+        </article>
+        <article class="card level-card reveal">
+          <div class="level-top"><span class="badge badge-amber">Minimal</span><code>--minimal-anti-tamper</code></div>
+          <h3>Executor friendly</h3>
+          <p>Drops only the probes known to misfire on sandboxed or hooked executors. Standard checks stay active.</p>
+        </article>
+        <article class="card level-card reveal">
+          <div class="level-top"><span class="badge badge-red">None</span><code>--no-anti-tamper</code></div>
+          <h3>Raw output</h3>
+          <p>Disables the layer entirely. Useful for debugging, but makes the result significantly easier to reverse.</p>
+        </article>
+      </div>
+
+      <div class="protection-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p>Tested against Delta. Garry's Mod builds were validated in a licensed client. Other executors may require <code>--minimal-anti-tamper</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="playground">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Playground</span>
+        <h2>Obfuscate a script right now</h2>
+        <p>Paste Lua, pick a target and download the result. Everything runs on your machine through the local Python server.</p>
+      </div>
+
+      <div class="playground">
+        <form class="panel editor-panel" id="obfuscateForm" novalidate>
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="dot-live"></span>
+              <span>Source</span>
+              <span class="file-chip" id="fileName" hidden></span>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="link-btn" id="uploadFile">Upload</button>
+              <button type="button" class="link-btn" id="loadSample">Load sample</button>
+              <button type="button" class="link-btn" id="clearSource">Clear</button>
+              <input type="file" id="fileInput" accept=".lua,.luau,.txt,text/plain" hidden>
+            </div>
+          </div>
+
+          <div class="editor-wrap" id="editorWrap">
+            <div class="editor">
+              <pre class="editor-highlight" id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+              <textarea id="source" name="source" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Lua source code" aria-describedby="editorHint" placeholder="Paste, type or upload a Lua script..."></textarea>
+            </div>
+            <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4-4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Drop a Lua file to load it</span>
+            </div>
+          </div>
+
+          <div class="editor-hint" id="editorHint">
+            <span><b>()</b> <b>[]</b> <b>{}</b> <b>""</b> auto-close</span>
+            <span>Enter keeps indentation</span>
+            <span>Tab inserts 2 spaces</span>
+            <span>Files up to 512 KB</span>
+          </div>
+
+          <div class="options">
+            <label class="field">
+              <span>Target</span>
+              <select id="target" name="target">
+                <option value="luau">Luau</option>
+                <option value="roblox">Roblox Luau</option>
+                <option value="luajit">LuaJIT</option>
+                <option value="lua51">Lua 5.1</option>
+                <option value="lua52">Lua 5.2</option>
+                <option value="lua53">Lua 5.3</option>
+                <option value="lua54">Lua 5.4</option>
+                <option value="lua55">Lua 5.5</option>
+                <option value="fivem">FiveM / RedM</option>
+                <option value="glua">Garry's Mod</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Mode</span>
+              <select id="mode" name="mode">
+                <option value="vm">VM (bytecode)</option>
+                <option value="fold">Fold (source)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Control-flow flattening</span>
+              <select id="cff" name="cff">
+                <option value="full">Full state machine</option>
+                <option value="legacy">Legacy block reorder</option>
+                <option value="none">Disabled</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Anti-tamper</span>
+              <select id="antiTamper" name="antiTamper">
+                <option value="full">Full</option>
+                <option value="minimal">Minimal</option>
+                <option value="none">None</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toggles">
+            <label class="switch">
+              <input type="checkbox" id="hideVmSource" name="hideVmSource">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">Hide VM source <em>requires loadstring</em></span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="noHmac" name="noHmac">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">Disable HMAC integrity check</span>
+            </label>
+          </div>
+
+          <div class="weak-warning" id="hideVmWarning" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Hide VM Source is enabled. The dispatch loop is loaded through loadstring, so this build is weaker than the default.</span>
+          </div>
+
+          <div class="form-foot">
+            <span class="hint">Ctrl + Enter to run</span>
+            <button type="submit" class="btn btn-primary" id="runBtn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Obfuscate</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="panel output-panel">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="dot-idle"></span>
+              <span>Output</span>
+              <span class="meta-pill" id="outputMode" hidden></span>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="link-btn" id="copyOutput" disabled>Copy</button>
+              <button type="button" class="link-btn" id="downloadOutput" disabled>Download</button>
+            </div>
+          </div>
+
+          <div class="output-body" id="outputBody">
+            <div class="empty-state" id="emptyState">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 9 4 12l4 3m8-6 4 3-4 3m-2-9-4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p>Your obfuscated script will appear here</p>
+              <span>Size, target and build time are reported after each run.</span>
+            </div>
+            <pre id="outputPre" hidden><code id="outputCode"></code></pre>
+          </div>
+
+          <div class="error-bar" id="errorBar" role="alert" hidden></div>
+
+          <div class="output-meta" id="outputMeta" hidden>
+            <div><span>Target</span><strong id="metaTarget">—</strong></div>
+            <div><span>Build</span><strong id="metaMode">—</strong></div>
+            <div><span>Size</span><strong id="metaSize">—</strong></div>
+            <div><span>Time</span><strong id="metaTime">—</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Command line</span>
+        <h2>Runs anywhere Python runs</h2>
+        <p>No package manager, no virtual environment, no build step. One entry point and a folder of modules.</p>
+      </div>
+
+      <div class="cli-grid">
+        <div class="terminal reveal">
+          <div class="terminal-bar">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>bash</span>
+          </div>
+          <pre><code><span class="t-dim">$</span> git clone https://github.com/Melodieshusband/Weak-Lua-Obfuscator.git
+<span class="t-dim">$</span> cd Weak-Lua-Obfuscator
+<span class="t-dim">$</span> python main.py input.lua
+
+<span class="t-ok">[+] Weak:    v2.4</span>
+<span class="t-ok">[+] Input:   input.lua</span>
+<span class="t-ok">[+] Output:  input_obf.lua</span>
+<span class="t-ok">[+] Target:  luau</span>
+<span class="t-ok">[+] Mode:    VM (no loadstring), ...</span></code></pre>
+        </div>
+
+        <div class="cli-commands reveal">
+          <div class="cmd-row">
+            <code>python main.py input.lua</code>
+            <span>Default VM build with full anti-tamper</span>
+          </div>
+          <div class="cmd-row">
+            <code>python main.py input.lua out.lua --fold</code>
+            <span>Source-level fold mode</span>
+          </div>
+          <div class="cmd-row">
+            <code>python main.py input.lua out.lua --gmod</code>
+            <span>Garry's Mod target</span>
+          </div>
+          <div class="cmd-row">
+            <code>python main.py input.lua out.lua --minimal-anti-tamper</code>
+            <span>Relaxed checks for picky executors</span>
+          </div>
+          <div class="cmd-row">
+            <code>python main.py input.lua out.lua --no-cff</code>
+            <span>Disable bytecode flattening</span>
+          </div>
+          <div class="cmd-row">
+            <code>python main.py input.lua out.lua --hide-vm-source</code>
+            <span>Encrypt the VM dispatch loop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flag-table-wrap reveal">
+        <table class="flag-table">
+          <thead>
+            <tr><th>Flag</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--vm</code></td><td>Compile to custom bytecode and run on a generated interpreter. Default.</td></tr>
+            <tr><td><code>--fold</code></td><td>Control-flow flattening, number folding and string encryption without a VM.</td></tr>
+            <tr><td><code>--hide-vm-source</code></td><td>Encrypt the VM dispatch loop. Requires <code>loadstring</code> or <code>load</code>.</td></tr>
+            <tr><td><code>--cff-full</code></td><td>Full state-machine flattening with a dispatch table. Default in VM mode.</td></tr>
+            <tr><td><code>--cff-legacy</code></td><td>Shuffle basic blocks and add junk padding, keeping direct jumps.</td></tr>
+            <tr><td><code>--no-cff</code></td><td>Disable bytecode-level flattening entirely.</td></tr>
+            <tr><td><code>--full-anti-tamper</code></td><td>All protection checks enabled. Default.</td></tr>
+            <tr><td><code>--minimal-anti-tamper</code></td><td>Drop checks known to false-positive on sandboxed executors.</td></tr>
+            <tr><td><code>--no-anti-tamper</code></td><td>Disable anti-tamper. Not recommended.</td></tr>
+            <tr><td><code>--target &lt;name&gt;</code></td><td>Select a target directly: <code>luau</code>, <code>roblox</code>, <code>luajit</code>, <code>lua54</code>, <code>fivem</code>, <code>gmod</code>.</td></tr>
+            <tr><td><code>--no-hmac</code></td><td>Skip the HMAC-SHA256 payload integrity check.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good to know</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Does every run produce the same output?</summary>
+          <p>No. Keys, nonces, opcodes, names, chunk counts and block order are randomized per build. Two builds of the same file are never byte-identical.</p>
+        </details>
+        <details>
+          <summary>Which executors are supported?</summary>
+          <p>The anti-tamper layer was validated on Delta and in a licensed Garry's Mod client. Other executors are untested; if a build is killed on load, rebuild with <code>--minimal-anti-tamper</code>.</p>
+        </details>
+        <details>
+          <summary>Can I use this on Roblox scripts?</summary>
+          <p>Yes. Use <code>--roblox</code> for the Roblox Luau environment, or <code>--luau</code> for pure Luau without Roblox-specific runtime checks.</p>
+        </details>
+        <details>
+          <summary>Why is the output larger than the input?</summary>
+          <p>The output embeds the VM, the encrypted dispatch table, anti-tamper code and the encrypted payload. Size is the cost of the extra layers.</p>
+        </details>
+        <details>
+          <summary>Is there a size limit in the playground?</summary>
+          <p>Yes, 512 KB of source per request. For larger files, run the CLI directly. Very large scripts can also take a while to compile.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner reveal">
+      <div>
+        <h2>Ship code nobody wants to read.</h2>
+        <p>Clone the repository, run one command, and get a build that looks nothing like your source.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#playground">Try the playground</a>
+        <a class="btn btn-outline" href="https://github.com/Melodieshusband/Weak-Lua-Obfuscator" target="_blank" rel="noreferrer">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <strong>Weak</strong>
+        <span>Multi-dialect Lua &amp; Luau obfuscator</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#targets">Targets</a>
+      <a href="#playground">Playground</a>
+      <a href="https://github.com/Melodieshusband/Weak-Lua-Obfuscator" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+    <p class="footer-copy">MIT License · Built by Melodieshusband · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="hideVmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hideVmTitle" aria-describedby="hideVmDesc">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3 id="hideVmTitle">Enable Hide VM Source?</h3>
+    <p id="hideVmDesc">
+      The VM dispatch loop will be delivered through <code>loadstring</code> or <code>load</code>.
+      Any executor, debugger or hook that intercepts those calls can recover the plain VM source,
+      so the build becomes easier to analyse than the default output.
+    </p>
+    <label class="modal-check">
+      <input type="checkbox" id="hideVmAgree">
+      <span>I understand that this weakens protection and I still want to use it.</span>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="hideVmCancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="hideVmConfirm" disabled>Enable anyway</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
